@@ -282,7 +282,7 @@
     const room = calcExpr.clientWidth;
     const w = calcExpr.scrollWidth;
     if (w > room) {
-      const min = 26;
+      const min = 16;
       const size = Math.max(min, Math.floor((base * room) / w) - 1);
       calcExpr.style.fontSize = size + 'px';
       if (calcExpr.scrollWidth > room && size > min) calcExpr.style.fontSize = size - 1 + 'px';
