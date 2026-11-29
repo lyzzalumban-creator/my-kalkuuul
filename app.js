@@ -362,7 +362,7 @@
     el.className = 'status';
     if (!S.rates) { el.textContent = navigator.onLine ? 'Memuat kurs…' : 'Offline — kurs belum ada'; el.classList.add(navigator.onLine ? 'stale' : 'err'); return; }
     const old = Date.now() - S.rates.fetchedAt > STALE_MS;
-    el.textContent = (navigator.onLine ? '' : 'Offline · ') + ago(S.rates.fetchedAt);
+    el.textContent = (navigator.onLine ? '' : 'Offline · ') + ago(S.rates.fetchedAt) + ' · kurs ' + S.rates.date;
     if (!navigator.onLine || old) el.classList.add('stale');
   }
 
@@ -414,6 +414,7 @@
       const field = row.querySelector('.field'), span = field.firstChild;
       const isActive = i === S.active;
       row.classList.toggle('active', isActive);
+      row.querySelector('.chip').classList.toggle('can-change', isActive);
       field.classList.toggle('cursor', isActive);
       let text;
       if (isActive) text = S.conv.expr ? fmtExpr(S.conv.expr) : '0';

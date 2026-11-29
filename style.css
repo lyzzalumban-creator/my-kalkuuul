@@ -197,3 +197,5 @@ svg { width: 24px; height: 24px; fill: currentColor; display: block; }
   .expr { font-size: 44px; }
   .field { font-size: 26px; }
 }
+
+.chip.can-change::after { content: ""; margin-left: auto; border: 5px solid transparent; border-top-color: #8fb4cc; border-bottom: 0; }
