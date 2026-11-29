@@ -87,7 +87,7 @@ svg { width: 24px; height: 24px; fill: currentColor; display: block; }
   display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end;
   padding: 0 14px clamp(56px, 15dvh, 150px); gap: 6px; overflow: hidden;
 }
-.expr { width: 100%; text-align: right; font-size: 56px; line-height: 1.15; font-weight: 600; word-break: break-all; white-space: pre-wrap; }
+.expr { width: 100%; text-align: right; font-size: 56px; line-height: 1.15; font-weight: 700; word-break: break-all; white-space: pre-wrap; }
 .expr.small { font-size: 40px; }
 .expr.tiny { font-size: 30px; }
 .expr.eval { font-size: 64px; font-weight: 700; }
