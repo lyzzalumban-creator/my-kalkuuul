@@ -233,7 +233,7 @@
     ['0', '0'], [',', '.'], [ICON_BACK, 'back', '', true], ['=', 'eq', 'eq'],
   ];
   const CONV_LAYOUT = [
-    ['C', 'clear', 'fn'], [ICON_ARROW, 'back', 'fn', true], [ICON_PCT, '%', 'fn', true], ['÷', '÷', 'op'],
+    ['C', 'clear', 'ac'], [ICON_ARROW, 'back', 'fn', true], [ICON_PCT, '%', 'fn', true], ['÷', '÷', 'op'],
     ['7', '7'], ['8', '8'], ['9', '9'], ['×', '×', 'op'],
     ['4', '4'], ['5', '5'], ['6', '6'], ['−', '−', 'op'],
     ['1', '1'], ['2', '2'], ['3', '3'], ['+', '+', 'op'],
