@@ -251,13 +251,20 @@
     layout.forEach(([label, key, cls, html]) => {
       const b = h('button', { class: cls || '', 'data-k': key, type: 'button', 'aria-label': key === 'back' ? 'Hapus' : null });
       if (html) b.innerHTML = label; else b.textContent = label;
-      let timer = 0, long = false;
-      if (key === 'back') {
-        b.addEventListener('pointerdown', () => { long = false; timer = setTimeout(() => { long = true; buzz(20); handler('clear'); }, 550); });
-        const stop = () => clearTimeout(timer);
-        b.addEventListener('pointerup', stop); b.addEventListener('pointerleave', stop); b.addEventListener('pointercancel', stop);
-      }
-      b.addEventListener('click', () => { if (long) { long = false; return; } buzz(); handler(key); });
+      let timer = 0;
+      const release = () => { clearTimeout(timer); b.classList.remove('pressed'); };
+      // pointerdown: tombol langsung bereaksi saat disentuh (tanpa menunggu jari diangkat),
+      // dan tiap jari dihitung sendiri-sendiri sehingga ketukan cepat bergantian tidak hilang.
+      b.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        b.classList.add('pressed');
+        buzz(); handler(key);
+        if (key === 'back') { clearTimeout(timer); timer = setTimeout(() => { buzz(20); handler('clear'); }, 550); }
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => b.addEventListener(t, release));
+      // papan ketik / pembaca layar (click tanpa sentuhan, detail = 0)
+      b.addEventListener('click', (e) => { if (e.detail === 0) handler(key); });
       container.append(b);
     });
   }
@@ -414,11 +421,23 @@
     field.style.fontSize = '';
     const cs = getComputedStyle(field);
     const room = field.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 10; // sisakan ruang untuk kursor
-    let size = parseFloat(cs.fontSize);
-    while (span.scrollWidth > room && size > 12) { size -= 1; field.style.fontSize = size + 'px'; }
+    const w = span.scrollWidth;
+    if (w <= room) return;
+    const base = parseFloat(cs.fontSize);
+    let size = Math.max(12, Math.floor((base * room) / w));
+    field.style.fontSize = size + 'px';
+    if (span.scrollWidth > room && size > 12) field.style.fontSize = size - 1 + 'px';
   }
 
+  // Gabungkan banyak penekanan cepat jadi satu penggambaran per frame
+  let rowsQueued = false;
   function updateRows() {
+    if (rowsQueued) return;
+    rowsQueued = true;
+    requestAnimationFrame(() => { rowsQueued = false; drawRows(); });
+  }
+
+  function drawRows() {
     const v = convValue();
     [...rowsEl.children].forEach((row, i) => {
       const code = S.currencies[i];
@@ -430,8 +449,7 @@
       let text;
       if (isActive) text = S.conv.expr ? fmtExpr(S.conv.expr) : '0';
       else { const c = convertTo(i, v); text = c === null ? '—' : fmtMoney(c, code); }
-      span.textContent = text;
-      fitText(field, span);
+      if (span.textContent !== text) { span.textContent = text; fitText(field, span); }
     });
     scheduleConvAutosave();
   }

@@ -114,9 +114,10 @@ svg { width: 24px; height: 24px; fill: currentColor; display: block; }
   background: var(--key);
   font-size: 34px; font-weight: 500;
   display: grid; place-items: center;
-  transition: background .1s, transform .08s, border-radius .15s;
+  transition: background .06s, transform .05s, border-radius .08s;
+  touch-action: manipulation;
 }
-.keypad button:active { background: var(--key-press); transform: scale(.96); border-radius: 26px; }
+.keypad button:active, .keypad button.pressed { background: var(--key-press); transform: scale(.96); border-radius: 26px; }
 .keypad button.fn { background: var(--fn); }
 .keypad button.op { background: var(--op); color: #d4e6f1; }
 .keypad button.ac { background: var(--ac); color: #d6efff; }
