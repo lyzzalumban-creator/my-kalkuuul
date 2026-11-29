@@ -370,13 +370,8 @@
    *  Mode konverter
    * ==================================================================== */
   const rowsEl = $('convRows');
-  const decFor = (code) => (ZERO_DEC.has(code) ? 0 : S.decimals);
-  function fmtMoney(v, code) {
-    const d = decFor(code);
-    let s = fmt(v, d);
-    if (v !== 0 && /^[−]?0$/.test(s)) s = fmt(v, Math.min(10, Math.max(d, 2 - Math.floor(Math.log10(Math.abs(v))))));
-    return s;
-  }
+  const decFor = () => 0; // hasil konversi selalu bilangan bulat
+  const fmtMoney = (v) => fmt(Math.round(v), 0);
   function flagCode(code) { return FLAG_OVERRIDE[code] || code.slice(0, 2); }
   function flagEl(code) {
     const img = h('img', { class: 'flag', alt: '', loading: 'lazy', src: `https://flagcdn.com/w80/${flagCode(code)}.png` });
@@ -407,6 +402,15 @@
     return r === null ? null : v * r;
   }
 
+  /** Kecilkan huruf sampai teks muat di kolom */
+  function fitText(field, span) {
+    field.style.fontSize = '';
+    const cs = getComputedStyle(field);
+    const room = field.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    let size = parseFloat(cs.fontSize);
+    while (span.scrollWidth > room && size > 12) { size -= 1; field.style.fontSize = size + 'px'; }
+  }
+
   function updateRows() {
     const v = convValue();
     [...rowsEl.children].forEach((row, i) => {
@@ -420,8 +424,7 @@
       if (isActive) text = S.conv.expr ? fmtExpr(S.conv.expr) : '0';
       else { const c = convertTo(i, v); text = c === null ? '—' : fmtMoney(c, code); }
       span.textContent = text;
-      const n = text.length;
-      field.style.fontSize = n > 20 ? '20px' : n > 15 ? '25px' : n > 12 ? '31px' : '';
+      fitText(field, span);
     });
     scheduleConvAutosave();
   }
@@ -607,11 +610,9 @@
   function openSettings() {
     sheetKind = 'settings';
     openSheet('Pengaturan', []);
-    const decBtns = [0, 2, 4, 6].map((n) => h('button', { type: 'button', class: S.decimals === n ? 'on' : '', text: String(n), onclick: () => { S.decimals = n; save(); updateRows(); openSettings(); } }));
     const rateInfo = S.rates ? `Kurs tanggal ${S.rates.date} · diambil ${ago(S.rates.fetchedAt).toLowerCase()}` : 'Kurs belum termuat';
     sheetBody.textContent = '';
     sheetBody.append(
-      h('div', { class: 'set-group' }, h('div', { class: 'set-label', text: 'Desimal maksimum di konverter' }), h('div', { class: 'seg' }, decBtns)),
       h('div', { class: 'set-group' }, h('div', { class: 'set-label', text: 'Getar saat menekan tombol' }), h('div', { class: 'seg' },
         h('button', { type: 'button', class: S.haptics ? 'on' : '', text: 'Hidup', onclick: () => { S.haptics = true; save(); openSettings(); } }),
         h('button', { type: 'button', class: !S.haptics ? 'on' : '', text: 'Mati', onclick: () => { S.haptics = false; save(); openSettings(); } }))),
