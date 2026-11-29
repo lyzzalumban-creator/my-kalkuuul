@@ -274,11 +274,28 @@
    * ==================================================================== */
   const calcExpr = $('calcExpr'), calcExprText = $('calcExprText'), calcPreview = $('calcPreview');
 
+  /** Kecilkan huruf ekspresi agar tetap satu baris; baru turun baris kalau sudah paling kecil */
+  function fitCalcExpr() {
+    calcExpr.style.fontSize = '';
+    calcExpr.style.whiteSpace = 'nowrap';
+    const base = parseFloat(getComputedStyle(calcExpr).fontSize);
+    const room = calcExpr.clientWidth;
+    const w = calcExpr.scrollWidth;
+    if (w > room) {
+      const min = 26;
+      const size = Math.max(min, Math.floor((base * room) / w) - 1);
+      calcExpr.style.fontSize = size + 'px';
+      if (calcExpr.scrollWidth > room && size > min) calcExpr.style.fontSize = size - 1 + 'px';
+    }
+    calcExpr.style.whiteSpace = calcExpr.scrollWidth > calcExpr.clientWidth ? '' : 'nowrap';
+  }
+  window.addEventListener('resize', () => renderCalc());
+
   function renderCalc(flashErr) {
     const shown = calc.expr ? fmtExpr(calc.expr) : '0';
     calcExprText.textContent = shown;
-    const n = shown.length;
-    calcExpr.className = 'expr' + (calc.done ? ' eval' : '') + (n > 20 ? ' tiny' : n > 11 ? ' small' : '');
+    calcExpr.className = 'expr' + (calc.done ? ' eval' : '');
+    fitCalcExpr();
     calcPreview.classList.toggle('err', !!flashErr);
     if (flashErr) { calcPreview.textContent = flashErr; return; }
     if (calc.done) { calcPreview.textContent = fmtExpr(calc.lastExpr) + ' ='; return; }
