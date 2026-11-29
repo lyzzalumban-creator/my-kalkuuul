@@ -66,9 +66,16 @@ svg { width: 24px; height: 24px; fill: currentColor; display: block; }
 .conv-bar { padding: 14px 0 4px 8px; justify-content: flex-start; gap: 0; }
 .conv-bar .title-box { flex: 1; min-width: 0; }
 .title { font-size: 19px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.status { font-size: 15px; color: #2ecc40; margin-top: 2px; white-space: nowrap; }
-.status.stale { color: #ffb020; }
-.status.err { color: #ff6b5e; }
+.status {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 6px; padding: 4px 12px 4px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; white-space: nowrap; max-width: 100%;
+  color: #2ecc40; background: rgba(46,204,64,.14); box-shadow: inset 0 0 0 1px rgba(46,204,64,.3);
+  cursor: pointer;
+}
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.status.stale { color: #ffb020; background: rgba(255,176,32,.14); box-shadow: inset 0 0 0 1px rgba(255,176,32,.3); }
+.status.err { color: #ff6b5e; background: rgba(255,107,94,.14); box-shadow: inset 0 0 0 1px rgba(255,107,94,.3); }
 .conv-bar .icon-btn { width: 40px; }
 .status { cursor: pointer; }
 .status.spin { opacity: .5; }
