@@ -8,3 +8,7 @@ Kalkulator dengan dua mode, tanpa build step (HTML/CSS/JS biasa):
 - Kurs dari [fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api) (CDN jsDelivr, cadangan Cloudflare Pages), disimpan untuk dipakai offline.
 
 Jalankan: buka `index.html`, atau `python3 -m http.server` lalu buka `http://localhost:8000` (mode PWA/offline butuh http).
+
+## Lisensi
+
+Kode: [MIT](LICENSE). Font Plus Jakarta Sans memakai lisensi OFL (lihat `fonts/OFL-LICENSE.txt`).

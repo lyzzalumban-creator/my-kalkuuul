@@ -406,7 +406,7 @@
   function fitText(field, span) {
     field.style.fontSize = '';
     const cs = getComputedStyle(field);
-    const room = field.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const room = field.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 10; // sisakan ruang untuk kursor
     let size = parseFloat(cs.fontSize);
     while (span.scrollWidth > room && size > 12) { size -= 1; field.style.fontSize = size + 'px'; }
   }
