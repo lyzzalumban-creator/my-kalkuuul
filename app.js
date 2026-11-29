@@ -313,7 +313,7 @@
   let fetching = null;
   async function refreshRates(manual) {
     if (fetching) return fetching;
-    $('refreshBtn').classList.add('spin');
+    $('rateStatus').classList.add('spin');
     fetching = (async () => {
       try {
         const data = await fetchJSON(RATE_URLS);
@@ -326,7 +326,7 @@
         if (manual) toast(navigator.onLine ? 'Gagal memuat kurs' : 'Sedang offline');
       } finally {
         fetching = null;
-        $('refreshBtn').classList.remove('spin');
+        $('rateStatus').classList.remove('spin');
         updateStatus(); updateRows();
       }
     })();
@@ -637,11 +637,8 @@
   $('toConverter').addEventListener('click', () => { buzz(); setMode('conv'); });
   $('toCalc').addEventListener('click', () => { buzz(); setMode('calc'); });
   $('calcHistoryBtn').addEventListener('click', () => openHistory('calc'));
-  $('convHistoryBtn').addEventListener('click', () => openHistory('conv'));
   $('calcMenuBtn').addEventListener('click', openSettings);
-  $('convMenuBtn').addEventListener('click', openSettings);
-  $('manageBtn').addEventListener('click', () => openPicker());
-  $('refreshBtn').addEventListener('click', () => refreshRates(true));
+  $('rateStatus').addEventListener('click', () => refreshRates(true));
 
   // geser vertikal untuk pindah mode
   let ty = null;

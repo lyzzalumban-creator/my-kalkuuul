@@ -65,7 +65,8 @@ svg { width: 24px; height: 24px; fill: currentColor; display: block; }
 .status.stale { color: #ffb020; }
 .status.err { color: #ff6b5e; }
 .conv-bar .icon-btn { width: 40px; }
-.spin svg { animation: spin .8s linear infinite; }
+.status { cursor: pointer; }
+.status.spin { opacity: .5; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- calculator display ---------- */
