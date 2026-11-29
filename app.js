@@ -387,7 +387,7 @@
   function buildRows() {
     rowsEl.textContent = '';
     S.currencies.forEach((code, i) => {
-      const chip = h('button', { class: 'chip', type: 'button', 'aria-label': 'Ganti mata uang ' + code.toUpperCase(), onclick: () => openPicker(i) }, flagEl(code), code.toUpperCase());
+      const chip = h('button', { class: 'chip', type: 'button', 'aria-label': 'Pilih ' + code.toUpperCase() + ' (ketuk lagi untuk mengganti)', onclick: () => (i === S.active ? openPicker(i) : setActive(i)) }, flagEl(code), code.toUpperCase());
       const val = h('span');
       const field = h('div', { class: 'field', role: 'button', tabindex: '0', onclick: () => setActive(i) }, val);
       rowsEl.append(h('div', { class: 'row', 'data-i': i }, chip, field));
