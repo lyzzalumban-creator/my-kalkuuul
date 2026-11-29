@@ -690,6 +690,8 @@
   if (!(S.active >= 0 && S.active < S.currencies.length)) S.active = S.currencies.length - 1;
   buildRows();
   renderCalc();
+  const qMode = new URLSearchParams(location.search).get('mode'); // pintasan ikon aplikasi
+  if (qMode === 'conv' || qMode === 'calc') S.mode = qMode;
   app.dataset.mode = S.mode === 'conv' ? 'conv' : 'calc';
   updateStatus();
   if (!S.rates || Date.now() - S.rates.fetchedAt > STALE_MS) refreshRates(false);
