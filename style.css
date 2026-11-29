@@ -90,8 +90,8 @@ svg { width: 24px; height: 24px; fill: currentColor; display: block; }
 .expr { width: 100%; text-align: right; font-size: 56px; line-height: 1.15; font-weight: 600; word-break: break-all; white-space: pre-wrap; }
 .expr.small { font-size: 40px; }
 .expr.tiny { font-size: 30px; }
-.expr.eval { font-size: 64px; }
-.preview { min-height: 34px; font-size: 28px; font-weight: 500; color: var(--muted); text-align: right; }
+.expr.eval { font-size: 64px; font-weight: 700; }
+.preview { min-height: 34px; font-size: 28px; font-weight: 700; color: var(--muted); text-align: right; }
 .preview.err { color: #ff8a80; font-size: 22px; }
 
 .mode-toggle {
