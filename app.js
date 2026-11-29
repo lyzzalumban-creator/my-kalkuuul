@@ -251,13 +251,20 @@
     layout.forEach(([label, key, cls, html]) => {
       const b = h('button', { class: cls || '', 'data-k': key, type: 'button', 'aria-label': key === 'back' ? 'Hapus' : null });
       if (html) b.innerHTML = label; else b.textContent = label;
-      let timer = 0, long = false;
-      if (key === 'back') {
-        b.addEventListener('pointerdown', () => { long = false; timer = setTimeout(() => { long = true; buzz(20); handler('clear'); }, 550); });
-        const stop = () => clearTimeout(timer);
-        b.addEventListener('pointerup', stop); b.addEventListener('pointerleave', stop); b.addEventListener('pointercancel', stop);
-      }
-      b.addEventListener('click', () => { if (long) { long = false; return; } buzz(); handler(key); });
+      let timer = 0;
+      const release = () => { clearTimeout(timer); b.classList.remove('pressed'); };
+      // pointerdown: tombol langsung bereaksi saat disentuh (tanpa menunggu jari diangkat),
+      // dan tiap jari dihitung sendiri-sendiri sehingga ketukan cepat bergantian tidak hilang.
+      b.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        b.classList.add('pressed');
+        buzz(); handler(key);
+        if (key === 'back') { clearTimeout(timer); timer = setTimeout(() => { buzz(20); handler('clear'); }, 550); }
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => b.addEventListener(t, release));
+      // papan ketik / pembaca layar (click tanpa sentuhan, detail = 0)
+      b.addEventListener('click', (e) => { if (e.detail === 0) handler(key); });
       container.append(b);
     });
   }
@@ -267,11 +274,28 @@
    * ==================================================================== */
   const calcExpr = $('calcExpr'), calcExprText = $('calcExprText'), calcPreview = $('calcPreview');
 
+  /** Kecilkan huruf ekspresi agar tetap satu baris; baru turun baris kalau sudah paling kecil */
+  function fitCalcExpr() {
+    calcExpr.style.fontSize = '';
+    calcExpr.style.whiteSpace = 'nowrap';
+    const base = parseFloat(getComputedStyle(calcExpr).fontSize);
+    const room = calcExpr.clientWidth;
+    const w = calcExpr.scrollWidth;
+    if (w > room) {
+      const min = 16;
+      const size = Math.max(min, Math.floor((base * room) / w) - 1);
+      calcExpr.style.fontSize = size + 'px';
+      if (calcExpr.scrollWidth > room && size > min) calcExpr.style.fontSize = size - 1 + 'px';
+    }
+    calcExpr.style.whiteSpace = calcExpr.scrollWidth > calcExpr.clientWidth ? '' : 'nowrap';
+  }
+  window.addEventListener('resize', () => renderCalc());
+
   function renderCalc(flashErr) {
     const shown = calc.expr ? fmtExpr(calc.expr) : '0';
     calcExprText.textContent = shown;
-    const n = shown.length;
-    calcExpr.className = 'expr' + (calc.done ? ' eval' : '') + (n > 20 ? ' tiny' : n > 11 ? ' small' : '');
+    calcExpr.className = 'expr' + (calc.done ? ' eval' : '');
+    fitCalcExpr();
     calcPreview.classList.toggle('err', !!flashErr);
     if (flashErr) { calcPreview.textContent = flashErr; return; }
     if (calc.done) { calcPreview.textContent = fmtExpr(calc.lastExpr) + ' ='; return; }
@@ -414,11 +438,23 @@
     field.style.fontSize = '';
     const cs = getComputedStyle(field);
     const room = field.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 10; // sisakan ruang untuk kursor
-    let size = parseFloat(cs.fontSize);
-    while (span.scrollWidth > room && size > 12) { size -= 1; field.style.fontSize = size + 'px'; }
+    const w = span.scrollWidth;
+    if (w <= room) return;
+    const base = parseFloat(cs.fontSize);
+    let size = Math.max(12, Math.floor((base * room) / w));
+    field.style.fontSize = size + 'px';
+    if (span.scrollWidth > room && size > 12) field.style.fontSize = size - 1 + 'px';
   }
 
+  // Gabungkan banyak penekanan cepat jadi satu penggambaran per frame
+  let rowsQueued = false;
   function updateRows() {
+    if (rowsQueued) return;
+    rowsQueued = true;
+    requestAnimationFrame(() => { rowsQueued = false; drawRows(); });
+  }
+
+  function drawRows() {
     const v = convValue();
     [...rowsEl.children].forEach((row, i) => {
       const code = S.currencies[i];
@@ -430,8 +466,7 @@
       let text;
       if (isActive) text = S.conv.expr ? fmtExpr(S.conv.expr) : '0';
       else { const c = convertTo(i, v); text = c === null ? '—' : fmtMoney(c, code); }
-      span.textContent = text;
-      fitText(field, span);
+      if (span.textContent !== text) { span.textContent = text; fitText(field, span); }
     });
     scheduleConvAutosave();
   }
@@ -690,6 +725,8 @@
   if (!(S.active >= 0 && S.active < S.currencies.length)) S.active = S.currencies.length - 1;
   buildRows();
   renderCalc();
+  const qMode = new URLSearchParams(location.search).get('mode'); // pintasan ikon aplikasi
+  if (qMode === 'conv' || qMode === 'calc') S.mode = qMode;
   app.dataset.mode = S.mode === 'conv' ? 'conv' : 'calc';
   updateStatus();
   if (!S.rates || Date.now() - S.rates.fetchedAt > STALE_MS) refreshRates(false);
