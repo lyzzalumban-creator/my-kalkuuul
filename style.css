@@ -122,20 +122,20 @@ svg { width: 24px; height: 24px; fill: currentColor; display: block; }
 
 /* ---------- converter rows ---------- */
 .rows { display: flex; flex-direction: column; gap: 16px; padding: 18px 0 16px; flex: 1; min-height: 0; justify-content: center; }
-.row { display: flex; gap: 12px; align-items: stretch; height: clamp(64px, 9.6vh, 92px); }
+.row { display: flex; gap: 8px; align-items: stretch; height: clamp(64px, 9.6vh, 92px); }
 .chip {
-  width: 36%; max-width: 178px; flex: none;
-  display: flex; align-items: center; gap: 10px;
-  padding: 0 14px; border-radius: 24px; background: var(--field);
-  font-size: 20px; font-weight: 700; letter-spacing: .5px;
+  flex: none; width: 108px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 12px 0 10px; border-radius: 24px; background: var(--field);
+  font-size: 17px; font-weight: 700; letter-spacing: .3px;
   color: #d4e6f1;
 }
 .chip:active { background: var(--key-press); }
-.flag { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; background: #555; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.flag { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex: none; background: #555; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
 .field {
   flex: 1; min-width: 0;
   display: flex; align-items: center; justify-content: flex-end;
-  padding: 0 22px; border-radius: 24px; background: var(--field);
+  padding: 0 16px; border-radius: 24px; background: var(--field);
   font-size: 38px; font-weight: 600; overflow: hidden; white-space: nowrap; text-align: right;
 }
 .field > span { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; }
@@ -203,4 +203,4 @@ svg { width: 24px; height: 24px; fill: currentColor; display: block; }
   .field { font-size: 26px; }
 }
 
-.chip.can-change::after { content: ""; margin-left: auto; border: 5px solid transparent; border-top-color: #8fb4cc; border-bottom: 0; }
+.chip.can-change::after { content: ""; margin-left: 2px; border: 4px solid transparent; border-top-color: #8fb4cc; border-bottom: 0; }
