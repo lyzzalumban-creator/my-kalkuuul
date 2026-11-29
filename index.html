@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b0f12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Kalkuuul</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-mode="calc">
+
+  <!-- ===================== MODE KALKULATOR ===================== -->
+  <section id="calcScreen" class="screen">
+    <header class="bar">
+      <button class="icon-btn" id="calcHistoryBtn" aria-label="Riwayat">
+        <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L15 9h7V2l-2.64 2.64A8.96 8.96 0 0 0 13 3zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8H12z"/></svg>
+      </button>
+      <button class="icon-btn" id="calcMenuBtn" aria-label="Pengaturan">
+        <svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+      </button>
+    </header>
+
+    <div class="display" id="calcDisplay">
+      <div class="expr" id="calcExpr"><span id="calcExprText"></span></div>
+      <div class="preview" id="calcPreview"></div>
+    </div>
+
+    <button class="mode-toggle" id="toConverter" aria-label="Buka konverter mata uang">
+      <svg viewBox="0 0 24 24"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+      <span>Konverter</span>
+    </button>
+
+    <div class="keypad" id="calcKeys"></div>
+  </section>
+
+  <!-- ===================== MODE KONVERTER ===================== -->
+  <section id="convScreen" class="screen">
+    <header class="bar conv-bar">
+      <div class="title-box">
+        <div class="title">Konverter Kalkuuul</div>
+        <div class="status" id="rateStatus">Memuat…</div>
+      </div>
+    </header>
+
+    <div class="rows" id="convRows"></div>
+
+    <button class="mode-toggle down" id="toCalc" aria-label="Kembali ke kalkulator">
+      <svg viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+      <span>Kalkulator</span>
+    </button>
+
+    <div class="keypad conv" id="convKeys"></div>
+  </section>
+
+  <!-- ===================== SHEET (riwayat / pilih mata uang / pengaturan) ===================== -->
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-head">
+      <div class="sheet-title" id="sheetTitle"></div>
+      <div class="sheet-actions" id="sheetActions"></div>
+      <button class="icon-btn" id="sheetClose" aria-label="Tutup">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
