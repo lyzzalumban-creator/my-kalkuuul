@@ -15,7 +15,7 @@
     'https://latest.currency-api.pages.dev/v1/currencies.json',
   ];
   const STALE_MS = 30 * 60 * 1000;
-  const MAX_ROWS = 8, MIN_ROWS = 2, MAX_HISTORY = 100;
+  const MAX_ROWS = 4, MIN_ROWS = 2, MAX_HISTORY = 100;
   const OPS = '+−×÷';
   const ZERO_DEC = new Set(['idr', 'jpy', 'krw', 'vnd', 'clp', 'pyg', 'ugx', 'rwf', 'xaf', 'xof', 'xpf', 'kmf', 'gnf', 'bif', 'djf', 'isk', 'vuv']);
   const FIAT = ('aed afn all amd ang aoa ars aud awg azn bam bbd bdt bgn bhd bif bmd bnd bob brl bsd btn bwp byn bzd cad cdf chf clp cny cop crc cup cve czk djf dkk dop dzd egp ern etb eur fjd fkp gbp gel ghs gip gmd gnf gtq gyd hkd hnl htg huf idr ils inr iqd irr isk jmd jod jpy kes kgs khr kmf kpw krw kwd kyd kzt lak lbp lkr lrd lsl lyd mad mdl mga mkd mmk mnt mop mru mur mvr mwk mxn myr mzn nad ngn nio nok npr nzd omr pab pen pgk php pkr pln pyg qar ron rsd rub rwf sar sbd scr sdg sek sgd shp sle sos srd ssp stn syp szl thb tjs tmt tnd top try ttd twd tzs uah ugx usd uyu uzs ves vnd vuv wst xaf xcd xof xpf yer zar zmw').split(' ');
@@ -26,8 +26,8 @@
    * ==================================================================== */
   const defaults = {
     mode: 'calc',
-    currencies: ['aud', 'sgd', 'myr', 'idr', 'usd'],
-    active: 4,
+    currencies: ['sgd', 'myr', 'idr', 'usd'],
+    active: 3,
     decimals: 2,
     haptics: true,
     calcHistory: [],
@@ -420,7 +420,7 @@
       else { const c = convertTo(i, v); text = c === null ? '—' : fmtMoney(c, code); }
       span.textContent = text;
       const n = text.length;
-      field.style.fontSize = n > 22 ? '17px' : n > 17 ? '20px' : n > 13 ? '25px' : '';
+      field.style.fontSize = n > 20 ? '20px' : n > 15 ? '25px' : n > 12 ? '31px' : '';
     });
     scheduleConvAutosave();
   }
@@ -676,6 +676,7 @@
    * ==================================================================== */
   buildKeys($('calcKeys'), CALC_LAYOUT, calcKey);
   buildKeys($('convKeys'), CONV_LAYOUT, convKey);
+  if (S.currencies.join() === 'aud,sgd,myr,idr,usd') { S.currencies = defaults.currencies.slice(); S.active = 3; S.conv = { expr: '', done: false }; }
   if (!Array.isArray(S.currencies) || S.currencies.length < MIN_ROWS) S.currencies = defaults.currencies.slice();
   if (!(S.active >= 0 && S.active < S.currencies.length)) S.active = S.currencies.length - 1;
   buildRows();
