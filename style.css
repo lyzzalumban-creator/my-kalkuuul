@@ -85,13 +85,13 @@ svg { width: 24px; height: 24px; fill: currentColor; display: block; }
 .display {
   flex: 1; min-height: 0;
   display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end;
-  padding: 0 14px 6px; gap: 6px; overflow: hidden;
+  padding: 0 14px clamp(56px, 15dvh, 150px); gap: 6px; overflow: hidden;
 }
-.expr { width: 100%; text-align: right; font-size: 56px; line-height: 1.15; font-weight: 600; word-break: break-all; white-space: pre-wrap; }
+.expr { width: 100%; text-align: right; font-size: 56px; line-height: 1.15; font-weight: 700; word-break: break-all; white-space: pre-wrap; }
 .expr.small { font-size: 40px; }
 .expr.tiny { font-size: 30px; }
-.expr.eval { font-size: 64px; }
-.preview { min-height: 34px; font-size: 28px; font-weight: 500; color: var(--muted); text-align: right; }
+.expr.eval { font-size: 64px; font-weight: 700; }
+.preview { min-height: 34px; font-size: 28px; font-weight: 700; color: var(--muted); text-align: right; }
 .preview.err { color: #ff8a80; font-size: 22px; }
 
 .mode-toggle {
@@ -211,3 +211,7 @@ svg { width: 24px; height: 24px; fill: currentColor; display: block; }
 }
 
 .chip.can-change::after { content: ""; margin-left: 2px; border: 4px solid transparent; border-top-color: #8fb4cc; border-bottom: 0; }
+
+/* simbol operator berupa SVG agar tepat di tengah tombol */
+.keypad button svg.sym { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.keypad button svg.sym .dot { fill: currentColor; stroke: none; }

@@ -225,19 +225,26 @@
   const ICON_ARROW = '<svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>';
   const ICON_PCT = '<svg viewBox="0 0 24 24"><path d="M7.5 11C9.43 11 11 9.43 11 7.5S9.43 4 7.5 4 4 5.57 4 7.5 5.57 11 7.5 11zm0-5C8.33 6 9 6.67 9 7.5S8.33 9 7.5 9 6 8.33 6 7.5 6.67 6 7.5 6zM4.0 20 20 4l-1.41-1.41-16 16L4 20zm12.5-9c-1.93 0-3.5 1.57-3.5 3.5s1.57 3.5 3.5 3.5 3.5-1.57 3.5-3.5-1.57-3.5-3.5-3.5zm0 5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>';
 
+  const sym = (d) => `<svg class="sym" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const ICON_PLUS = sym('<path d="M12 5v14M5 12h14"/>');
+  const ICON_MINUS = sym('<path d="M5 12h14"/>');
+  const ICON_TIMES = sym('<path d="M6 6l12 12M18 6 6 18"/>');
+  const ICON_DIV = sym('<path d="M5 12h14"/><circle class="dot" cx="12" cy="5.5" r="1.4"/><circle class="dot" cx="12" cy="18.5" r="1.4"/>');
+  const ICON_EQ = sym('<path d="M5 9h14M5 15h14"/>');
+
   const CALC_LAYOUT = [
-    ['AC', 'clear', 'ac'], ['( )', 'paren', 'fn'], ['%', '%', 'fn'], ['÷', '÷', 'op'],
-    ['7', '7'], ['8', '8'], ['9', '9'], ['×', '×', 'op'],
-    ['4', '4'], ['5', '5'], ['6', '6'], ['−', '−', 'op'],
-    ['1', '1'], ['2', '2'], ['3', '3'], ['+', '+', 'op'],
-    ['0', '0'], [',', '.'], [ICON_BACK, 'back', '', true], ['=', 'eq', 'eq'],
+    ['AC', 'clear', 'ac'], ['( )', 'paren', 'fn'], ['%', '%', 'fn'], [ICON_DIV, '÷', 'op', true],
+    ['7', '7'], ['8', '8'], ['9', '9'], [ICON_TIMES, '×', 'op', true],
+    ['4', '4'], ['5', '5'], ['6', '6'], [ICON_MINUS, '−', 'op', true],
+    ['1', '1'], ['2', '2'], ['3', '3'], [ICON_PLUS, '+', 'op', true],
+    ['0', '0'], [',', '.'], [ICON_BACK, 'back', '', true], [ICON_EQ, 'eq', 'eq', true],
   ];
   const CONV_LAYOUT = [
-    ['C', 'clear', 'ac'], [ICON_ARROW, 'back', 'fn', true], [ICON_PCT, '%', 'fn', true], ['÷', '÷', 'op'],
-    ['7', '7'], ['8', '8'], ['9', '9'], ['×', '×', 'op'],
-    ['4', '4'], ['5', '5'], ['6', '6'], ['−', '−', 'op'],
-    ['1', '1'], ['2', '2'], ['3', '3'], ['+', '+', 'op'],
-    ['0', '0', 'wide'], [',', '.'], ['=', 'eq', 'eq'],
+    ['C', 'clear', 'ac'], [ICON_ARROW, 'back', 'fn', true], [ICON_PCT, '%', 'fn', true], [ICON_DIV, '÷', 'op', true],
+    ['7', '7'], ['8', '8'], ['9', '9'], [ICON_TIMES, '×', 'op', true],
+    ['4', '4'], ['5', '5'], ['6', '6'], [ICON_MINUS, '−', 'op', true],
+    ['1', '1'], ['2', '2'], ['3', '3'], [ICON_PLUS, '+', 'op', true],
+    ['0', '0', 'wide'], [',', '.'], [ICON_EQ, 'eq', 'eq', true],
   ];
 
   function buildKeys(container, layout, handler) {
